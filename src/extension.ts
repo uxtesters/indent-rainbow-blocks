@@ -1,5 +1,11 @@
 import * as vscode from 'vscode';
 
+export function getSelectionRanges(selections: readonly vscode.Selection[]): vscode.Range[] {
+  return selections
+    .filter(selection => !selection.isEmpty)
+    .map(selection => new vscode.Range(selection.start, selection.end));
+}
+
 export function activate(context: vscode.ExtensionContext) {
   console.log('indent-rainbow-blocks extension is now active!'); //Debug msg
 
@@ -148,6 +154,18 @@ export function activate(context: vscode.ExtensionContext) {
     backgroundColor: color,
     // isWholeLine: true
   }));
+  const selectionDecorationType = vscode.window.createTextEditorDecorationType({
+    backgroundColor: new vscode.ThemeColor('editor.selectionBackground'),
+  });
+  context.subscriptions.push(selectionDecorationType);
+
+  function updateSelectionDecorations(editor = vscode.window.activeTextEditor) {
+    if (!editor) {
+      return;
+    }
+
+    editor.setDecorations(selectionDecorationType, getSelectionRanges(editor.selections));
+  }
 
   // -- Store/update colors
   function updateDecorations() {
@@ -248,13 +266,20 @@ export function activate(context: vscode.ExtensionContext) {
   // THERE IS AN ACTIVE VALID FILE
   if (vscode.window.activeTextEditor) {
     updateDecorations();
+    updateSelectionDecorations(vscode.window.activeTextEditor);
   }
 
   // THERE IS A CHANGE WITHIN THE FILE
   vscode.window.onDidChangeActiveTextEditor(editor => {
     if (editor) {
       updateDecorations();
+      updateSelectionDecorations(editor);
     }
+  }, null, context.subscriptions);
+
+  // Keep the native theme's selection colors visible over the rainbow backgrounds.
+  vscode.window.onDidChangeTextEditorSelection(event => {
+    updateSelectionDecorations(event.textEditor);
   }, null, context.subscriptions);
 
   // THERE IS A FOCUS TO ANOTHER FILE

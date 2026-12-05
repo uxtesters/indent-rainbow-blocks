@@ -1,4 +1,6 @@
-# <img src="https://raw.githubusercontent.com/GabrielGod1/indent-rainbow-blocks/main/img/logo.png" width="30" height="30"> indent-rainbow-blocks README
+# <img src="img/logo.png" width="30" height="30"> indent-rainbow-blocks
+
+This is a community-maintained fork of [GabrielGod1/indent-rainbow-blocks](https://github.com/GabrielGod1/indent-rainbow-blocks), which is the original project. It continues the original extension with fixes and maintenance; the original copyright and MIT license are retained.
 
 "indent-rainbow-blocks" is a Visual Studio Code extension that adds a colorful background to the indentation blocks in your code. This feature allows you to quickly visualize and navigate your code structure.
 
@@ -53,9 +55,25 @@ This extension contributes the following settings:
 ```
 
 
+## Selection highlighting
+
+The extension applies VS Code's theme selection background over its indentation backgrounds while leaving the text's normal syntax color unchanged. This keeps selected letters readable. If the selection background is too subtle, adjust `editor.selectionBackground` in your VS Code color customizations.
+
+## Development and testing
+
+```sh
+npm install
+npm run compile
+npm test
+```
+
+`npm test` launches the VS Code extension test host (and may download the matching VS Code test build on its first run). For a manual smoke test, press **F5** to launch the Extension Development Host, open an indented file, and select text in both `line` and `fall` styles. Verify the selection remains visible, then switch editor themes and repeat.
+
+Before publishing a VS Code Marketplace build, set `publisher` in `package.json` to a publisher ID you own. The GitHub repository owner and Marketplace publisher are separate identities.
+
 ## Known Issues
 
-None at the moment. Please report any issues you find on the GitHub repository.
+Please report issues on this fork's GitHub repository.
 
 ## Release Notes
 

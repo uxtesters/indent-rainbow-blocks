@@ -9,3 +9,6 @@ vsc-extension-quickstart.md
 **/*.map
 **/*.ts
 notes.txt
+.prettierignore
+dev_notes.txt
+out/test/**
