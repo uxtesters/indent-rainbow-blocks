@@ -1,8 +1,8 @@
 # <img src="img/logo.png" width="30" height="30"> indent-rainbow-blocks
 
-This is a community-maintained fork of [GabrielGod1/indent-rainbow-blocks](https://github.com/GabrielGod1/indent-rainbow-blocks), which is the original project. It continues the original extension with fixes and maintenance; the original copyright and MIT license are retained.
+This is a community-maintained fork of [GabrielGod1/indent-rainbow-blocks](https://github.com/GabrielGod1/indent-rainbow-blocks), which is the original project. It continues the *original extension with fixes and maintenance;* the _original copyright and MIT license are retained._
 
-"indent-rainbow-blocks" is a Visual Studio Code extension that adds a colorful background to the indentation blocks in your code. This feature allows you to quickly visualize and navigate your code structure.
+**"indent-rainbow-blocks"** is a Visual Studio Code extension that adds a colorful background to the indentation blocks in your code. This feature allows you to quickly visualize and navigate your code structure.
 
 ## Features
 
