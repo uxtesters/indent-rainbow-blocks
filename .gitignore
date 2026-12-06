@@ -1,6 +1,9 @@
 out
 dist
 node_modules
+package-lock.json
+package.json
+tsconfig.json
 .vscode-test/
 *.vsix  
 *.log
